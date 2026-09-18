@@ -7,7 +7,7 @@ def numbered_list(items):
         print(f'{index}. {item}')
 
 while True:
-
+    print("\n" + "-" * 30)
     numbered_list(options)
     try:
         option_input = int(input("Choose an option: "))
@@ -34,7 +34,7 @@ while True:
 
         else:
             print("Please choose a valid option!")
-            
+
     except ValueError:
         print("Oops!  That was no valid number.  Try again...")
     except IndexError:
