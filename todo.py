@@ -1,3 +1,6 @@
+import json
+from datetime import date
+
 tasks = []
 options = ['Add task', 'Remove task', 'List tasks', 'Quit']
 
@@ -39,6 +42,16 @@ while True:
         print("Oops!  That was no valid number.  Try again...")
     except IndexError:
         print("Oops!  That was no valid index.  Try again...")
+
+today = date.today().isoformat()
+
+with open("todo.json", "w", encoding="utf-8") as file:
+    json.dump(numbered_list(tasks), file, indent=2)
+
+
+
+
+
 
     
 
