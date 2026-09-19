@@ -4,6 +4,28 @@ from datetime import date
 tasks = []
 options = ['Add task', 'Remove task', 'List tasks', 'Quit']
 
+today = date.today().isoformat()
+
+
+try:
+    with open("todo.json", "r") as file:
+        history = json.load(file)
+except FileNotFoundError:
+    history = []
+
+found = False
+
+for entry in history:
+    if entry["date"] == today:
+        found = True
+        tasks = entry["tasks"]
+        print(tasks)
+
+if not found:
+    history.append({"date": today, "tasks": tasks})
+
+
+
 def numbered_list(items):
 
     for index, item in enumerate(items, start = 1):
@@ -43,22 +65,6 @@ while True:
     except IndexError:
         print("Oops!  That was no valid index.  Try again...")
 
-today = date.today().isoformat()
 
 with open("todo.json", "w", encoding="utf-8") as file:
-    json.dump(numbered_list(tasks), file, indent=2)
-
-
-
-
-
-
-    
-
-
-
-
-
- 
-
-  
+    json.dump(history, file, indent=2)
