@@ -2,14 +2,14 @@ import json
 from datetime import date
 
 tasks = []
-options = ['Add task', 'Remove task', 'List tasks', 'Quit']
+options = ['Add task', 'Remove task', 'List tasks', 'Mark as done', 'Quit']
 
 today = date.today().isoformat()
 
 
 try:
-    with open("todo.json", "r") as file:
-        history = json.load(file)
+    with open("todo.json", "r") as f:
+        history = json.load(f)
 except FileNotFoundError:
     history = []
 
@@ -25,11 +25,17 @@ if not found:
     history.append({"date": today, "tasks": tasks})
 
 
-
 def numbered_list(items):
 
     for index, item in enumerate(items, start = 1):
-        print(f'{index}. {item}')
+        if isinstance(item, str):
+            print(f'{index}. {item}')
+        elif isinstance(item, dict):
+            if item['done'] == True:
+                isDone = "[x]"
+            else: 
+                isDone = "[ ]"
+            print(f'{index}. {item["text"]} {isDone}')
 
 while True:
     print("\n" + "-" * 30)
@@ -44,7 +50,7 @@ while True:
                 if user_input == 'q':
                     break
 
-                tasks.append(user_input)
+                tasks.append({"text": user_input, "done": False})
 
         elif option_input == 2:
             removing = int(input("Enter task number to remove: ")) -1
@@ -55,6 +61,10 @@ while True:
             numbered_list(tasks)
 
         elif option_input == 4:
+            done_input = int(input("Enter task number to mark as done: ")) -1
+            tasks[done_input]["done"] = True
+
+        elif option_input == 5:
             break
 
         else:
