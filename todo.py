@@ -2,7 +2,7 @@ import json
 from datetime import date
 
 tasks = []
-options = ['Add task', 'Remove task', 'List tasks', 'Mark as done', 'Quit']
+options = ['Add task', 'Remove task', 'List tasks', 'Mark as done', 'View past days', 'Quit']
 
 today = date.today().isoformat()
 
@@ -65,6 +65,22 @@ while True:
             tasks[done_input]["done"] = True
 
         elif option_input == 5:
+            dates = []
+            for entry in history:
+                dates.append(entry['date'])
+            numbered_list(dates)
+
+            choose_date = int(input("Enter a number to see the tasks: ")) -1
+
+            normal_date = dates[choose_date]
+            for entry in history:
+                if entry['date'] == normal_date:
+                    print(f'Your tasks are in {normal_date}:')
+                    tasks = entry["tasks"]
+                    numbered_list(tasks)
+
+
+        elif option_input == 6:
             break
 
         else:
