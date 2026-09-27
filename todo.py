@@ -1,30 +1,6 @@
 import json
 from datetime import date
 
-tasks = []
-options = ['Add task', 'Remove task', 'List tasks', 'Mark as done', 'View past days', 'Quit']
-
-today = date.today().isoformat()
-
-
-try:
-    with open("todo.json", "r") as f:
-        history = json.load(f)
-except FileNotFoundError:
-    history = []
-
-found = False
-
-for entry in history:
-    if entry["date"] == today:
-        found = True
-        tasks = entry["tasks"]
-        print(tasks)
-
-if not found:
-    history.append({"date": today, "tasks": tasks})
-
-
 def numbered_list(items):
 
     for index, item in enumerate(items, start = 1):
@@ -37,60 +13,88 @@ def numbered_list(items):
                 isDone = "[ ]"
             print(f'{index}. {item["text"]} {isDone}')
 
-while True:
-    print("\n" + "-" * 30)
-    numbered_list(options)
+def add_task(tasks, new_task_text):
+    tasks.append({"text": new_task_text, "done": False})
+    return tasks
+
+if __name__ == '__main__':
+    
+    tasks = []
+    options = ['Add task', 'Remove task', 'List tasks', 'Mark as done', 'View past days', 'Quit']
+    today = date.today().isoformat()
+
+
     try:
-        option_input = int(input("Choose an option: "))
+        with open("todo.json", "r") as f:
+            history = json.load(f)
+    except FileNotFoundError:
+        history = []
 
-        if option_input == 1:
-            while True:
-                user_input = input("Enter a task (or 'q' to quit): ")
+    found = False
 
-                if user_input == 'q':
-                    break
+    for entry in history:
+        if entry["date"] == today:
+            found = True
+            tasks = entry["tasks"]
+            print(tasks)
 
-                tasks.append({"text": user_input, "done": False})
+    if not found:
+        history.append({"date": today, "tasks": tasks})
 
-        elif option_input == 2:
-            removing = int(input("Enter task number to remove: ")) -1
-            del tasks[removing]
+    while True:
+        print("\n" + "-" * 30)
+        numbered_list(options)
+        try:
+            option_input = int(input("Choose an option: "))
 
-        elif option_input == 3:
-            print('Your tasks are:')
-            numbered_list(tasks)
+            if option_input == 1:
+                while True:
+                    user_input = input("Enter a task (or 'q' to quit): ")
 
-        elif option_input == 4:
-            done_input = int(input("Enter task number to mark as done: ")) -1
-            tasks[done_input]["done"] = True
+                    if user_input == 'q':
+                        break
 
-        elif option_input == 5:
-            dates = []
-            for entry in history:
-                dates.append(entry['date'])
-            numbered_list(dates)
+                    add_task(tasks, user_input)
 
-            choose_date = int(input("Enter a number to see the tasks: ")) -1
+            elif option_input == 2:
+                removing = int(input("Enter task number to remove: ")) -1
+                del tasks[removing]
 
-            normal_date = dates[choose_date]
-            for entry in history:
-                if entry['date'] == normal_date:
-                    print(f'Your tasks are in {normal_date}:')
-                    tasks = entry["tasks"]
-                    numbered_list(tasks)
+            elif option_input == 3:
+                print('Your tasks are:')
+                numbered_list(tasks)
+
+            elif option_input == 4:
+                done_input = int(input("Enter task number to mark as done: ")) -1
+                tasks[done_input]["done"] = True
+
+            elif option_input == 5:
+                dates = []
+                for entry in history:
+                    dates.append(entry['date'])
+                numbered_list(dates)
+
+                choose_date = int(input("Enter a number to see the tasks: ")) -1
+
+                normal_date = dates[choose_date]
+                for entry in history:
+                    if entry['date'] == normal_date:
+                        print(f'Your tasks are in {normal_date}:')
+                        tasks = entry["tasks"]
+                        numbered_list(tasks)
 
 
-        elif option_input == 6:
-            break
+            elif option_input == 6:
+                break
 
-        else:
-            print("Please choose a valid option!")
+            else:
+                print("Please choose a valid option!")
 
-    except ValueError:
-        print("Oops!  That was no valid number.  Try again...")
-    except IndexError:
-        print("Oops!  That was no valid index.  Try again...")
+        except ValueError:
+            print("Oops!  That was no valid number.  Try again...")
+        except IndexError:
+            print("Oops!  That was no valid index.  Try again...")
 
 
-with open("todo.json", "w", encoding="utf-8") as file:
-    json.dump(history, file, indent=2)
+    with open("todo.json", "w", encoding="utf-8") as file:
+        json.dump(history, file, indent=2)
