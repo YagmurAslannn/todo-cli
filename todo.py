@@ -17,18 +17,20 @@ def add_task(tasks, new_task_text):
     tasks.append({"text": new_task_text, "done": False})
     return tasks
 
-if __name__ == '__main__':
-    
-    tasks = []
-    options = ['Add task', 'Remove task', 'List tasks', 'Mark as done', 'View past days', 'Quit']
-    today = date.today().isoformat()
-
-
+def load_history():
     try:
         with open("todo.json", "r") as f:
             history = json.load(f)
     except FileNotFoundError:
         history = []
+
+    return history
+
+def save_history(history):
+    with open("todo.json", "w", encoding="utf-8") as file:
+        json.dump(history, file, indent=2)
+
+def get_today_tasks(today, tasks, history):
 
     found = False
 
@@ -40,6 +42,17 @@ if __name__ == '__main__':
 
     if not found:
         history.append({"date": today, "tasks": tasks})
+
+    return tasks
+
+if __name__ == '__main__':
+    
+    tasks = []
+    options = ['Add task', 'Remove task', 'List tasks', 'Mark as done', 'View past days', 'Quit']
+    today = date.today().isoformat()
+
+    history = load_history()
+    tasks = get_today_tasks(today, tasks, history)
 
     while True:
         print("\n" + "-" * 30)
@@ -96,5 +109,4 @@ if __name__ == '__main__':
             print("Oops!  That was no valid index.  Try again...")
 
 
-    with open("todo.json", "w", encoding="utf-8") as file:
-        json.dump(history, file, indent=2)
+    save_history(history)
