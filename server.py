@@ -34,11 +34,12 @@ def return_json():
             if entry["date"] == today:
                 found = True
                 tasks = entry["tasks"]
-                tasks.append(new_task)
+                add_task(tasks, new_task['text'])
 
         if not found:
-            tasks.append(new_task)
+            add_task(tasks, new_task['text'])
             history.append({"date": today, "tasks": tasks})
+            
 
         
         with open("todo.json", "w", encoding="utf-8") as file:
