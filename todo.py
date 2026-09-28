@@ -30,7 +30,9 @@ def save_history(history):
     with open("todo.json", "w", encoding="utf-8") as file:
         json.dump(history, file, indent=2)
 
-def get_today_tasks(today, tasks, history):
+def get_today_tasks(today, history):
+    
+    tasks = []
 
     found = False
 
@@ -38,7 +40,7 @@ def get_today_tasks(today, tasks, history):
         if entry["date"] == today:
             found = True
             tasks = entry["tasks"]
-            print(tasks)
+
 
     if not found:
         history.append({"date": today, "tasks": tasks})
@@ -47,12 +49,11 @@ def get_today_tasks(today, tasks, history):
 
 if __name__ == '__main__':
     
-    tasks = []
     options = ['Add task', 'Remove task', 'List tasks', 'Mark as done', 'View past days', 'Quit']
     today = date.today().isoformat()
 
     history = load_history()
-    tasks = get_today_tasks(today, tasks, history)
+    tasks = get_today_tasks(today, history)
 
     while True:
         print("\n" + "-" * 30)
