@@ -55,6 +55,14 @@ def delete_task(tasks, task_number):
 
     return tasks
 
+def mark_done(tasks, task_number):
+    if task_number > 0: 
+        tasks[task_number - 1]["done"] = True        
+    else:
+        raise IndexError("Invalid task number")
+    
+    return tasks
+
 if __name__ == '__main__':
     
     options = ['Add task', 'Remove task', 'List tasks', 'Mark as done', 'View past days', 'Quit']
@@ -87,8 +95,8 @@ if __name__ == '__main__':
                 numbered_list(tasks)
 
             elif option_input == 4:
-                done_input = int(input("Enter task number to mark as done: ")) -1
-                tasks[done_input]["done"] = True
+                done_input = int(input("Enter task number to mark as done: "))
+                mark_done(tasks, done_input)
 
             elif option_input == 5:
                 dates = []
