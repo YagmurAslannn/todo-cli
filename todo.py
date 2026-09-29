@@ -13,10 +13,6 @@ def numbered_list(items):
                 isDone = "[ ]"
             print(f'{index}. {item["text"]} {isDone}')
 
-def add_task(tasks, new_task_text):
-    tasks.append({"text": new_task_text, "done": False})
-    return tasks
-
 def load_history():
     try:
         with open("todo.json", "r") as f:
@@ -47,6 +43,18 @@ def get_today_tasks(today, history):
 
     return tasks
 
+def add_task(tasks, new_task_text):
+    tasks.append({"text": new_task_text, "done": False})
+    return tasks
+
+def delete_task(tasks, task_number):
+    if task_number > 0: 
+        del tasks[task_number - 1]         
+    else:
+        raise IndexError("Invalid task number")
+
+    return tasks
+
 if __name__ == '__main__':
     
     options = ['Add task', 'Remove task', 'List tasks', 'Mark as done', 'View past days', 'Quit']
@@ -71,8 +79,8 @@ if __name__ == '__main__':
                     add_task(tasks, user_input)
 
             elif option_input == 2:
-                removing = int(input("Enter task number to remove: ")) -1
-                del tasks[removing]
+                removing = int(input("Enter task number to remove: ")) 
+                delete_task(tasks, removing)
 
             elif option_input == 3:
                 print('Your tasks are:')
