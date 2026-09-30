@@ -63,6 +63,20 @@ def mark_done(tasks, task_number):
     
     return tasks
 
+def get_dates(history):
+    dates = []
+    for entry in history:
+        dates.append(entry['date'])
+
+    return dates
+
+def get_tasks_by_date(history, date):
+    for entry in history:
+        if entry['date'] == date:
+            tasks = entry["tasks"]
+            return tasks
+    raise ValueError("Invalid value")
+
 if __name__ == '__main__':
     
     options = ['Add task', 'Remove task', 'List tasks', 'Mark as done', 'View past days', 'Quit']
@@ -99,21 +113,20 @@ if __name__ == '__main__':
                 mark_done(tasks, done_input)
 
             elif option_input == 5:
-                dates = []
-                for entry in history:
-                    dates.append(entry['date'])
+
+                dates = get_dates(history)
                 numbered_list(dates)
 
-                choose_date = int(input("Enter a number to see the tasks: ")) -1
+                choose_date = int(input("Enter a number to see the tasks: ")) 
+                if choose_date > 0:
+                    selected_date = dates[choose_date - 1]
+                else:
+                    raise IndexError("Invalid date number") 
+    
+                tasks = get_tasks_by_date(history, selected_date)
+                numbered_list(tasks)
 
-                normal_date = dates[choose_date]
-                for entry in history:
-                    if entry['date'] == normal_date:
-                        print(f'Your tasks are in {normal_date}:')
-                        tasks = entry["tasks"]
-                        numbered_list(tasks)
-
-
+                
             elif option_input == 6:
                 break
 
