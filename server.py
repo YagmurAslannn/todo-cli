@@ -41,6 +41,22 @@ def remove(task_number):
     save_history(history)
         
     return jsonify({"status": "task deleted"})
+
+@app.route('/tasks/<int:task_number>/done', methods=['PATCH'])
+def task_done(task_number):
+
+    today = date.today().isoformat()
+    history = load_history()
+    tasks = get_today_tasks(today, history)
+
+    try: 
+        mark_done(tasks, task_number)
+    except IndexError:
+        return jsonify({"error": "Invalid task number"}), 400
+
+    save_history(history)
+        
+    return jsonify({"status": "task done"})
         
 
 if __name__ == '__main__':
