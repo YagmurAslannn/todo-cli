@@ -13,6 +13,12 @@ def numbered_list(items):
                 isDone = "[ ]"
             print(f'{index}. {item["text"]} {isDone}')
 
+def validate_list_number(task_number):
+
+    if task_number <= 0:
+        raise IndexError("Invalid task number")
+
+
 def load_history():
     try:
         with open("todo.json", "r") as f:
@@ -48,18 +54,16 @@ def add_task(tasks, new_task_text):
     return tasks
 
 def delete_task(tasks, task_number):
-    if task_number > 0: 
-        del tasks[task_number - 1]         
-    else:
-        raise IndexError("Invalid task number")
+
+    validate_list_number(task_number)
+    del tasks[task_number - 1] 
 
     return tasks
 
 def mark_done(tasks, task_number):
-    if task_number > 0: 
-        tasks[task_number - 1]["done"] = True        
-    else:
-        raise IndexError("Invalid task number")
+
+    validate_list_number(task_number)
+    tasks[task_number - 1]["done"] = True
     
     return tasks
 
@@ -76,6 +80,7 @@ def get_tasks_by_date(history, date):
             tasks = entry["tasks"]
             return tasks
     raise ValueError("Invalid value")
+
 
 if __name__ == '__main__':
     
@@ -118,10 +123,9 @@ if __name__ == '__main__':
                 numbered_list(dates)
 
                 choose_date = int(input("Enter a number to see the tasks: ")) 
-                if choose_date > 0:
-                    selected_date = dates[choose_date - 1]
-                else:
-                    raise IndexError("Invalid date number") 
+                validate_list_number(choose_date)
+                
+                selected_date = dates[choose_date - 1]
     
                 tasks = get_tasks_by_date(history, selected_date)
                 numbered_list(tasks)
