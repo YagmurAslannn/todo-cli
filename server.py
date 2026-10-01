@@ -1,5 +1,5 @@
 from flask import Flask, jsonify, request
-from todo import add_task, load_history, save_history, get_today_tasks, delete_task, mark_done
+from todo import add_task, load_history, save_history, get_today_tasks, delete_task, mark_done, get_dates, get_tasks_by_date
 from datetime import date
 
 app = Flask(__name__)
@@ -57,7 +57,28 @@ def task_done(task_number):
     save_history(history)
         
     return jsonify({"status": "task done"})
-        
+
+@app.route('/history', methods=['GET'])
+def get_history():
+
+    history = load_history()
+    
+    dates = get_dates(history)
+
+    return jsonify(dates)
+
+@app.route('/history/<date>', methods=['GET'])
+def get_date_tasks(date):
+
+    history = load_history()
+
+    try: 
+        tasks = get_tasks_by_date(history, date)
+    except ValueError:
+        return jsonify({"error": "Invalid date"}), 404
+    
+
+    return jsonify(tasks)
 
 if __name__ == '__main__':
     app.run(host="0.0.0.0", port=8000)
