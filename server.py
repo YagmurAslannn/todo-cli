@@ -1,8 +1,12 @@
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, render_template
 from todo import add_task, load_history, save_history, get_today_tasks, delete_task, mark_done, get_dates, get_tasks_by_date
 from datetime import date
 
 app = Flask(__name__)
+
+@app.route("/")
+def index():
+    return render_template("index.html")
 
 @app.route('/returnjson', methods=['GET', 'POST'])
 def return_json():
