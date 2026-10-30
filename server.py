@@ -9,12 +9,14 @@ def index():
     return render_template("index.html")
 
 @app.route('/tasks', methods=['GET', 'POST'])
-def return_json():
+def today_tasks():
     if request.method == 'GET':
-        
-        history = load_history()
 
-        return jsonify(history)
+        today = date.today().isoformat()
+        history = load_history()
+        tasks = get_today_tasks(today, history)
+
+        return jsonify(tasks)
     
     
     if request.method == 'POST':
