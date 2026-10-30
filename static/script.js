@@ -5,7 +5,15 @@ fetch("/tasks")
         for (const task of todayTasks) {
             let todayList = document.createElement("li");
             element.appendChild(todayList);
-            todayList.textContent = task.text;
+            let isDone;
+            if (task.done === true){
+                isDone = "[x]";
+            }      
+            else{
+                isDone = "[ ]";
+            }
+    
+            todayList.textContent = `${task.text} ${isDone}`
         }
     }
     )
