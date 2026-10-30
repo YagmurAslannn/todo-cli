@@ -8,7 +8,7 @@ app = Flask(__name__)
 def index():
     return render_template("index.html")
 
-@app.route('/returnjson', methods=['GET', 'POST'])
+@app.route('/tasks', methods=['GET', 'POST'])
 def return_json():
     if request.method == 'GET':
         
