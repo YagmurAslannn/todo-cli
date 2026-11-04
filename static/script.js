@@ -2,19 +2,22 @@ function loadTasks(){
     fetch("/tasks")
     .then(response => response.json())
     .then(todayTasks => {
-        const element = document.getElementById("task-list");
+        const taskList = document.getElementById("task-list");
         for (const task of todayTasks) {
-            let todayList = document.createElement("li");
-            element.appendChild(todayList);
+            let taskItem = document.createElement("li");
+            const doneButton = document.createElement("button");
+            doneButton.textContent = "Done"
             let isDone;
-            if (task.done === true) {
+            taskList.appendChild(taskItem);
+           if (task.done === true) {
                 isDone = "[x]";
             }
             else {
                 isDone = "[ ]";
             }
 
-            todayList.textContent = `${task.text} ${isDone}`
+            taskItem.textContent = `${task.text} ${isDone}`
+            taskItem.appendChild(doneButton);
         }
     }
     )
