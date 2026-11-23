@@ -60,10 +60,10 @@ def delete_task(tasks, task_number):
 
     return tasks
 
-def mark_done(tasks, task_number):
+def toggle_done(tasks, task_number):
 
     validate_list_number(task_number)
-    tasks[task_number - 1]["done"] = True
+    tasks[task_number - 1]["done"] = not tasks[task_number - 1]["done"]
     
     return tasks
 
@@ -84,7 +84,7 @@ def get_tasks_by_date(history, date):
 
 if __name__ == '__main__':
     
-    options = ['Add task', 'Remove task', 'List tasks', 'Mark as done', 'View past days', 'Quit']
+    options = ['Add task', 'Remove task', 'List tasks', 'Toggle as done', 'View past days', 'Quit']
     today = date.today().isoformat()
 
     history = load_history()
@@ -114,8 +114,8 @@ if __name__ == '__main__':
                 numbered_list(tasks)
 
             elif option_input == 4:
-                done_input = int(input("Enter task number to mark as done: "))
-                mark_done(tasks, done_input)
+                done_input = int(input("Enter task number to toggle as done: "))
+                toggle_done(tasks, done_input)
 
             elif option_input == 5:
 

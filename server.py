@@ -1,5 +1,5 @@
 from flask import Flask, jsonify, request, render_template
-from todo import add_task, load_history, save_history, get_today_tasks, delete_task, mark_done, get_dates, get_tasks_by_date
+from todo import add_task, load_history, save_history, get_today_tasks, delete_task, toggle_done, get_dates, get_tasks_by_date
 from datetime import date
 
 app = Flask(__name__)
@@ -56,7 +56,7 @@ def task_done(task_number):
     tasks = get_today_tasks(today, history)
 
     try: 
-        mark_done(tasks, task_number)
+        toggle_done(tasks, task_number)
     except IndexError:
         return jsonify({"error": "Invalid task number"}), 400
 
