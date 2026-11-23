@@ -5,19 +5,29 @@ function loadTasks() {
             const taskList = document.getElementById("task-list");
             taskList.innerHTML = "";
             todayTasks.forEach((task, index) => {
-                let taskItem = document.createElement("li");
-                const checkbox = document.createElement("INPUT");
+                const taskItem = document.createElement("li");
+                const taskNumber = index + 1;
+                const checkbox = document.createElement("input");
                 checkbox.type = "checkbox";
                 checkbox.checked = task.done;
                 checkbox.addEventListener("click", () =>{
-                    const taskNumber = index + 1;
                     fetch(`/tasks/${taskNumber}/done`, { method: "PATCH" })
                         .then(() => loadTasks())
                         .catch(error => console.log(error));
                 }
                 );
                 taskList.appendChild(taskItem);
-                taskItem.textContent = `${task.text}`
+                const deleteItem = document.createElement("button");
+
+                deleteItem.addEventListener("click", () =>{
+                    fetch(`/tasks/${taskNumber}`, { method: "DELETE" })
+                        .then(() => loadTasks())
+                        .catch(error => console.log(error));
+                }
+                );
+                deleteItem.textContent = "Delete";
+                taskItem.textContent = task.text;
+                taskItem.appendChild(deleteItem);
                 taskItem.prepend(checkbox);
             });
         }
