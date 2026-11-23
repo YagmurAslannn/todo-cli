@@ -25,6 +25,7 @@ function loadTasks() {
                         .catch(error => console.log(error));
                 }
                 );
+                
                 deleteItem.textContent = "Delete";
                 taskItem.textContent = task.text;
                 taskItem.appendChild(deleteItem);
@@ -34,4 +35,21 @@ function loadTasks() {
         )
         .catch(error => console.log(error));
 };
+
+const taskInput = document.getElementById("new-task-input");
+const addButton = document.getElementById("add-task-button");
+
+addButton.addEventListener("click", () => {
+    const newTask = taskInput.value;
+    fetch("/tasks", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: newTask})
+    })
+        .then(() => {
+            taskInput.value = '';
+            loadTasks();
+        })
+        .catch(error => console.log(error))
+});
 loadTasks();
