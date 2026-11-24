@@ -51,7 +51,7 @@ function addTask(){
             loadTasks();
         })
         .catch(error => console.log(error))
-}
+};
 
 const taskInput = document.getElementById("new-task-input");
 const addButton = document.getElementById("add-task-button");
@@ -59,13 +59,33 @@ const addButton = document.getElementById("add-task-button");
 addButton.addEventListener("click", () => {
     addTask();
 });
-taskInput.addEventListener("keypress", function(event) {
-  if (event.key === "Enter") {
-    // Cancel the default action, if needed
-    event.preventDefault();
-    addTask();
-  }
-  
+
+taskInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        addTask();
+    }
 });
 
+const historyButton = document.getElementById("history-button");
+const historyDates = document.getElementById("history-dates");
+
+historyButton.addEventListener("click", () => {
+    historyDates.hidden = !historyDates.hidden;
+});
+
+function loadDates(){
+    fetch("/history")
+        .then(response => response.json())
+        .then(dates => {
+            historyDates.innerHTML = "";
+            dates.forEach(date => {
+                const dateButton = document.createElement("button");
+                dateButton.textContent = date;
+                historyDates.appendChild(dateButton);
+            });   
+        })
+        .catch(error => console.log(error));
+};
+
 loadTasks();
+loadDates();
