@@ -36,10 +36,7 @@ function loadTasks() {
         .catch(error => console.log(error));
 };
 
-const taskInput = document.getElementById("new-task-input");
-const addButton = document.getElementById("add-task-button");
-
-addButton.addEventListener("click", () => {
+function addTask(){
     const newTask = taskInput.value.trim();
     if (newTask === "") {
         return;
@@ -54,5 +51,21 @@ addButton.addEventListener("click", () => {
             loadTasks();
         })
         .catch(error => console.log(error))
+}
+
+const taskInput = document.getElementById("new-task-input");
+const addButton = document.getElementById("add-task-button");
+
+addButton.addEventListener("click", () => {
+    addTask();
 });
+taskInput.addEventListener("keypress", function(event) {
+  if (event.key === "Enter") {
+    // Cancel the default action, if needed
+    event.preventDefault();
+    addTask();
+  }
+  
+});
+
 loadTasks();
