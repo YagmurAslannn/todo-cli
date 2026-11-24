@@ -10,7 +10,7 @@ function loadTasks() {
                 const checkbox = document.createElement("input");
                 checkbox.type = "checkbox";
                 checkbox.checked = task.done;
-                checkbox.addEventListener("click", () =>{
+                checkbox.addEventListener("click", () => {
                     fetch(`/tasks/${taskNumber}/done`, { method: "PATCH" })
                         .then(() => loadTasks())
                         .catch(error => console.log(error));
@@ -19,13 +19,13 @@ function loadTasks() {
                 taskList.appendChild(taskItem);
                 const deleteItem = document.createElement("button");
 
-                deleteItem.addEventListener("click", () =>{
+                deleteItem.addEventListener("click", () => {
                     fetch(`/tasks/${taskNumber}`, { method: "DELETE" })
                         .then(() => loadTasks())
                         .catch(error => console.log(error));
                 }
                 );
-                
+
                 deleteItem.textContent = "Delete";
                 taskItem.textContent = task.text;
                 taskItem.appendChild(deleteItem);
@@ -40,11 +40,14 @@ const taskInput = document.getElementById("new-task-input");
 const addButton = document.getElementById("add-task-button");
 
 addButton.addEventListener("click", () => {
-    const newTask = taskInput.value;
+    const newTask = taskInput.value.trim();
+    if (newTask === "") {
+        return;
+    }
     fetch("/tasks", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: newTask})
+        body: JSON.stringify({ text: newTask })
     })
         .then(() => {
             taskInput.value = '';
