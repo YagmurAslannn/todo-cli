@@ -66,6 +66,22 @@ taskInput.addEventListener("keydown", (event) => {
     }
 });
 
+function loadHistoryTasks(date){ 
+    fetch(`/history/${date}`)
+        .then(response => response.json())
+        .then(historyTasks => {
+            const dateList = document.getElementById("history-tasks");
+            dateList.innerHTML = "";
+            historyTasks.forEach((task) => {
+                const taskItem = document.createElement("li");
+
+                dateList.appendChild(taskItem);
+                taskItem.textContent = task.text;
+        });
+        })
+        .catch(error => console.log(error));
+};
+
 const historyButton = document.getElementById("history-button");
 const historyDates = document.getElementById("history-dates");
 
@@ -81,7 +97,11 @@ function loadDates(){
             dates.forEach(date => {
                 const dateButton = document.createElement("button");
                 dateButton.textContent = date;
+                dateButton.addEventListener("click", () => {
+                    loadHistoryTasks(date);
+                })
                 historyDates.appendChild(dateButton);
+                
             });   
         })
         .catch(error => console.log(error));
