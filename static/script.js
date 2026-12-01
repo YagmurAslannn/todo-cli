@@ -83,10 +83,12 @@ function loadHistoryTasks(date){
 };
 
 const historyButton = document.getElementById("history-button");
+const historySection = document.getElementById("history-section");
 const historyDates = document.getElementById("history-dates");
 
+
 historyButton.addEventListener("click", () => {
-    historyDates.hidden = !historyDates.hidden;
+    historySection.hidden = !historySection.hidden;
 });
 
 function loadDates(){
