@@ -84,11 +84,33 @@ function loadHistoryTasks(date){
         .then(response => response.json())
         .then(historyTasks => {
             dateList.innerHTML = "";
-            historyTasks.forEach((task) => {
+            historyTasks.forEach((task, index) => {
                 const taskItem = document.createElement("li");
-
+                const taskNumber = index + 1;
+                const checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.checked = task.done;
+                checkbox.addEventListener("click", () => {
+                    fetch(`/history/${date}/tasks/${taskNumber}/done`, { method: "PATCH" })
+                        .then(() => loadHistoryTasks(date))
+                        .catch(error => console.log(error));
+                }
+                );
                 dateList.appendChild(taskItem);
+
+                const deleteItem = document.createElement("button");
+
+                deleteItem.addEventListener("click", () => {
+                    fetch(`/history/${date}/tasks/${taskNumber}`, { method: "DELETE" })
+                        .then(() => loadHistoryTasks(date))
+                        .catch(error => console.log(error));
+                }
+                );
+
+                deleteItem.textContent = "Delete";
                 taskItem.textContent = task.text;
+                taskItem.appendChild(deleteItem);
+                taskItem.prepend(checkbox);
         });
         })
         .catch(error => console.log(error));
