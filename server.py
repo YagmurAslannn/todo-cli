@@ -102,7 +102,24 @@ def history_task_toggled(date, task_number):
     
     save_history(history)
         
-    return jsonify({"status": "task done"})
+    return jsonify({"status": "task done from history"})
+
+@app.route('/history/<date>/tasks/<int:task_number>', methods=['DELETE'])
+def history_remove(date, task_number):
+
+    history = load_history()
+
+    try: 
+        tasks = get_tasks_by_date(history, date)
+        delete_task(tasks, task_number)
+    except ValueError:
+        return jsonify({"error": "Invalid date"}), 404
+    except IndexError:
+        return jsonify({"error": "Invalid task number"}), 400
+
+    save_history(history)
+        
+    return jsonify({"status": "task deleted from history"})
 
 if __name__ == '__main__':
     app.run(host="0.0.0.0", port=8000)
