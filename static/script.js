@@ -1,42 +1,48 @@
+function renderTasks(tasks, list, urlStart, reload) {
+    list.innerHTML = "";
+    tasks.forEach((task, index) => {
+        const taskItem = document.createElement("li");
+        const taskNumber = index + 1;
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = task.done;
+        checkbox.addEventListener("click", () => {
+            fetch(`${urlStart}/${taskNumber}/done`, { method: "PATCH" })
+                .then(reload)
+                .catch(error => console.log(error));
+        }
+        );
+        list.appendChild(taskItem);
+        const deleteItem = document.createElement("button");
+
+        deleteItem.addEventListener("click", () => {
+            fetch(`${urlStart}/${taskNumber}`, { method: "DELETE" })
+                .then(reload)
+                .catch(error => console.log(error));
+        }
+        );
+
+        deleteItem.textContent = "Delete";
+        taskItem.textContent = task.text;
+        taskItem.appendChild(deleteItem);
+        taskItem.prepend(checkbox);
+    });
+}
+
+
 function loadTasks() {
     fetch("/tasks")
         .then(response => response.json())
         .then(todayTasks => {
             const taskList = document.getElementById("task-list");
-            taskList.innerHTML = "";
-            todayTasks.forEach((task, index) => {
-                const taskItem = document.createElement("li");
-                const taskNumber = index + 1;
-                const checkbox = document.createElement("input");
-                checkbox.type = "checkbox";
-                checkbox.checked = task.done;
-                checkbox.addEventListener("click", () => {
-                    fetch(`/tasks/${taskNumber}/done`, { method: "PATCH" })
-                        .then(() => loadTasks())
-                        .catch(error => console.log(error));
-                }
-                );
-                taskList.appendChild(taskItem);
-                const deleteItem = document.createElement("button");
-
-                deleteItem.addEventListener("click", () => {
-                    fetch(`/tasks/${taskNumber}`, { method: "DELETE" })
-                        .then(() => loadTasks())
-                        .catch(error => console.log(error));
-                }
-                );
-
-                deleteItem.textContent = "Delete";
-                taskItem.textContent = task.text;
-                taskItem.appendChild(deleteItem);
-                taskItem.prepend(checkbox);
-            });
+            renderTasks(todayTasks, taskList, "/tasks", loadTasks)
+            loadDates();
         }
         )
         .catch(error => console.log(error));
 };
 
-function addTask(){
+function addTask() {
     const newTask = taskInput.value.trim();
     if (newTask === "") {
         return;
@@ -71,52 +77,24 @@ taskInput.addEventListener("keydown", (event) => {
 const historyButton = document.getElementById("history-button");
 const historySection = document.getElementById("history-section");
 const historyDates = document.getElementById("history-dates");
-const dateList = document.getElementById("history-tasks");
+const historyTaskList = document.getElementById("history-tasks");
 
 
 historyButton.addEventListener("click", () => {
     historySection.hidden = !historySection.hidden;
-    dateList.innerHTML = "";
+    historyTaskList.innerHTML = "";
 });
 
-function loadHistoryTasks(date){ 
+function loadHistoryTasks(date) {
     fetch(`/history/${date}`)
         .then(response => response.json())
         .then(historyTasks => {
-            dateList.innerHTML = "";
-            historyTasks.forEach((task, index) => {
-                const taskItem = document.createElement("li");
-                const taskNumber = index + 1;
-                const checkbox = document.createElement("input");
-                checkbox.type = "checkbox";
-                checkbox.checked = task.done;
-                checkbox.addEventListener("click", () => {
-                    fetch(`/history/${date}/tasks/${taskNumber}/done`, { method: "PATCH" })
-                        .then(() => loadHistoryTasks(date))
-                        .catch(error => console.log(error));
-                }
-                );
-                dateList.appendChild(taskItem);
-
-                const deleteItem = document.createElement("button");
-
-                deleteItem.addEventListener("click", () => {
-                    fetch(`/history/${date}/tasks/${taskNumber}`, { method: "DELETE" })
-                        .then(() => loadHistoryTasks(date))
-                        .catch(error => console.log(error));
-                }
-                );
-
-                deleteItem.textContent = "Delete";
-                taskItem.textContent = task.text;
-                taskItem.appendChild(deleteItem);
-                taskItem.prepend(checkbox);
-        });
+            renderTasks(historyTasks, historyTaskList, `/history/${date}/tasks`, () => loadHistoryTasks(date))
         })
         .catch(error => console.log(error));
-};
+}
 
-function loadDates(){
+function loadDates() {
     fetch("/history")
         .then(response => response.json())
         .then(dates => {
@@ -128,11 +106,10 @@ function loadDates(){
                     loadHistoryTasks(date);
                 })
                 historyDates.appendChild(dateButton);
-                
-            });   
+
+            });
         })
         .catch(error => console.log(error));
 };
 
 loadTasks();
-loadDates();
