@@ -66,11 +66,23 @@ taskInput.addEventListener("keydown", (event) => {
     }
 });
 
+
+
+const historyButton = document.getElementById("history-button");
+const historySection = document.getElementById("history-section");
+const historyDates = document.getElementById("history-dates");
+const dateList = document.getElementById("history-tasks");
+
+
+historyButton.addEventListener("click", () => {
+    historySection.hidden = !historySection.hidden;
+    dateList.innerHTML = "";
+});
+
 function loadHistoryTasks(date){ 
     fetch(`/history/${date}`)
         .then(response => response.json())
         .then(historyTasks => {
-            const dateList = document.getElementById("history-tasks");
             dateList.innerHTML = "";
             historyTasks.forEach((task) => {
                 const taskItem = document.createElement("li");
@@ -81,15 +93,6 @@ function loadHistoryTasks(date){
         })
         .catch(error => console.log(error));
 };
-
-const historyButton = document.getElementById("history-button");
-const historySection = document.getElementById("history-section");
-const historyDates = document.getElementById("history-dates");
-
-
-historyButton.addEventListener("click", () => {
-    historySection.hidden = !historySection.hidden;
-});
 
 function loadDates(){
     fetch("/history")
