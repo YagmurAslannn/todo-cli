@@ -10,6 +10,7 @@
     --text: #1F1F24;
     --faded: #A0A3B1;
     --line: #1F1F24;
+    --blue: #7BA7E6;
 }
 body {
     font-family: "Nunito", sans-serif;
@@ -21,7 +22,7 @@ body {
 }
 h1 {
     font-family: "Emilys Candy", serif;
-    color: var(--accent);
+    color: var(--blue);
     font-size: 64px;
     text-align: center;
 }
@@ -36,7 +37,7 @@ h1 {
 
 #add-task-button {
     padding: 10px 18px;
-    background: var(--accent);
+    background: var(--blue);
     color: white;
     border: none;
     border-radius: 20px;
