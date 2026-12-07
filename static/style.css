@@ -1,13 +1,15 @@
 :root {
-    --bg: #F6F7FB;
+    --bg: #F3F4F8;
     --card: #FFFFFF;
-    --accent: #4F6BF5;
-    --lavender: #C9C8F7;
-    --yellow: #F7F1A1;
-    --mint: #CDEFE3;
-    --pink: #F4CBEF;
-    --text: #2B2D42;
+    --accent: #6FAE8A;
+    --cream: #FFF6E3;
+    --mint: #E2F3EE;
+    --lavender: #ECECFB;
+    --peach: #FBE4E1;
+    --yellow: #F8D98B;
+    --text: #1F1F24;
     --faded: #A0A3B1;
+    --line: #1F1F24;
 }
 body {
     font-family: "Nunito", sans-serif;
@@ -37,7 +39,7 @@ h1 {
     background: var(--accent);
     color: white;
     border: none;
-    border-radius: 12px;
+    border-radius: 20px;
     font-family: "Nunito", serif;
     font-size: 16px;
     font-weight: 700;
@@ -52,6 +54,8 @@ h1 {
     background: var(--card);
     padding: 14px 18px;
     margin-bottom: 10px;
+    border: 1.5px solid var(--line);
+    transition: transform 0.15s;
     border-radius: 14px;
     display: flex;
     align-items: center;
@@ -59,10 +63,10 @@ h1 {
 }
 #task-list li button {
     margin-left: auto;
-    background: var(--pink);
-    border: none;
-    border-radius: 10px;
-    padding: 6px 12px;
+    background: transparent;
+    border: 1.5px solid var(--line);
+    border-radius: 20px;
+    padding: 4px 12px;
     font-family: "Nunito", sans-serif;
     cursor: pointer;
 }
@@ -74,4 +78,11 @@ h1 {
 li.done {
     text-decoration: line-through;
     color: var(--faded);
+}
+#task-list li:nth-child(4n+1) { background: var(--cream); }
+#task-list li:nth-child(4n+2) { background: var(--mint); }
+#task-list li:nth-child(4n+3) { background: var(--lavender); }
+#task-list li:nth-child(4n+4) { background: var(--peach); }
+#task-list li:hover {
+    transform: translateY(-3px);
 }
