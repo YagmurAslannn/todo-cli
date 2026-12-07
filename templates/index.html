@@ -9,14 +9,27 @@
 </head> 
 <body>
     <h1>ToDO</h1>
-    <input id="new-task-input" type="text">
-    <button id="add-task-button">Add Task</button>
-    <ul id="task-list"></ul>
+    
+    <div id="add-bar">
+        <input id="new-task-input" type="text" placeholder="What do you need to do?">
+        <button id="add-task-button">Add Task</button>
+    </div>
+
+    <div id="board">
+        <div class="column">
+            <h2>To do</h2>
+            <ul id="todo-list" class="task-list"></ul>
+        </div>
+        <div class="column">
+            <h2>Done</h2>
+            <ul id="done-list" class="task-list"></ul>
+        </div>
+    </div>
 
     <button id="history-button">History</button>
     <div id="history-section" hidden>
         <div id="history-dates"></div>
-        <ul id="history-tasks"></ul>
+        <ul id="history-tasks" class="task-list"></ul>
     </div>
 
     <script src="static/script.js"></script> 

@@ -1,89 +1,213 @@
+/* =========================================
+   1. COLORS
+   All colors live here. Change one, it changes everywhere.
+   ========================================= */
 :root {
     --bg: #F3F4F8;
     --card: #FFFFFF;
-    --accent: #6FAE8A;
     --cream: #FFF6E3;
     --mint: #E2F3EE;
     --lavender: #ECECFB;
     --peach: #FBE4E1;
     --yellow: #F8D98B;
+    --blue: #7BA7E6;
     --text: #1F1F24;
     --faded: #A0A3B1;
     --line: #1F1F24;
-    --blue: #7BA7E6;
 }
+
+/* =========================================
+   2. PAGE
+   ========================================= */
 body {
     font-family: "Nunito", sans-serif;
     background: var(--bg);
     color: var(--text);
-    max-width: 600px;
-    margin: 40px auto;
-    
+    max-width: 900px;        /* wide enough for two columns */
+    margin: 40px auto;       /* 40px top/bottom, auto = centered */
+    padding: 0 20px;         /* small space on the sides on small screens */
 }
+
 h1 {
     font-family: "Emilys Candy", serif;
     color: var(--blue);
     font-size: 64px;
     text-align: center;
+    margin-bottom: 24px;
 }
+
+h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+/* =========================================
+   3. ADD BAR (input + button)
+   ========================================= */
+#add-bar {
+    display: flex;           /* input and button side by side */
+    gap: 10px;
+    margin-bottom: 32px;
+}
+
 #new-task-input {
-    padding: 10px;
-    border: 1px solid var(--lavender);
-    border-radius: 12px;
+    flex: 1;                 /* input takes all the free space */
+    padding: 12px 16px;
+    border: 1.5px solid var(--line);
+    border-radius: 20px;
     font-family: "Nunito", sans-serif;
     font-size: 16px;
-    width: 70%;
+    background: var(--card);
+}
+
+#new-task-input:focus {      /* when you click inside the box */
+    outline: none;
+    border-color: var(--blue);
 }
 
 #add-task-button {
-    padding: 10px 18px;
+    padding: 12px 20px;
     background: var(--blue);
     color: white;
-    border: none;
+    border: 1.5px solid var(--line);
     border-radius: 20px;
-    font-family: "Nunito", serif;
+    font-family: "Nunito", sans-serif;
     font-size: 16px;
     font-weight: 700;
-    cursor: pointer;    
+    cursor: pointer;
+    transition: filter 0.15s;    /* makes the hover change smooth */
 }
-#task-list {
-    list-style: none;
+
+#add-task-button:hover {
+    filter: brightness(0.92);    /* 8% darker */
+}
+
+/* =========================================
+   4. TWO COLUMNS
+   ========================================= */
+#board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;   /* two equal columns */
+    gap: 24px;
+}
+
+/* =========================================
+   5. TASK LISTS AND CARDS
+   ".task-list" (with a dot) = every element with class="task-list".
+   That is To do, Done AND History, all at once.
+   ========================================= */
+.task-list {
+    list-style: none;        /* no black dots */
     padding: 0;
 }
 
-#task-list li {
+.task-list li {
     background: var(--card);
     padding: 14px 18px;
     margin-bottom: 10px;
     border: 1.5px solid var(--line);
-    transition: transform 0.15s;
     border-radius: 14px;
-    display: flex;
+    display: flex;           /* checkbox, text, button in one row */
     align-items: center;
     gap: 12px;
+    transition: transform 0.15s;
+    animation: fadeIn 0.3s;  /* cards appear smoothly */
 }
-#task-list li button {
-    margin-left: auto;
+
+.task-list li:hover {
+    transform: translateY(-3px);   /* card lifts a little */
+}
+
+/* a different pastel for each card, repeating every 4 */
+.task-list li:nth-child(4n+1) { background: var(--cream); }
+.task-list li:nth-child(4n+2) { background: var(--mint); }
+.task-list li:nth-child(4n+3) { background: var(--lavender); }
+.task-list li:nth-child(4n+4) { background: var(--peach); }
+
+/* done tasks: gray and crossed out (needs the "done" class from JS) */
+.task-list li.done {
+    text-decoration: line-through;
+    color: var(--faded);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* checkbox */
+.task-list li input {
+    accent-color: var(--blue);
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.task-list li input:hover {
+    transform: scale(1.15);
+}
+
+/* delete button */
+.task-list li button {
+    margin-left: auto;       /* pushes the button to the right edge */
     background: transparent;
+    color: var(--text);
     border: 1.5px solid var(--line);
     border-radius: 20px;
     padding: 4px 12px;
     font-family: "Nunito", sans-serif;
     cursor: pointer;
+    transition: background 0.15s, color 0.15s;
 }
-#task-list li input {
-    accent-color: var(--accent);
-    width: 18px;
-    height: 18px;
+
+.task-list li button:hover {
+    background: var(--text);  /* fills dark... */
+    color: white;             /* ...with white text */
 }
-li.done {
-    text-decoration: line-through;
-    color: var(--faded);
+
+/* =========================================
+   6. HISTORY
+   ========================================= */
+#history-button {
+    margin-top: 32px;
+    padding: 10px 18px;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 20px;
+    font-family: "Nunito", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
 }
-#task-list li:nth-child(4n+1) { background: var(--cream); }
-#task-list li:nth-child(4n+2) { background: var(--mint); }
-#task-list li:nth-child(4n+3) { background: var(--lavender); }
-#task-list li:nth-child(4n+4) { background: var(--peach); }
-#task-list li:hover {
-    transform: translateY(-3px);
+
+#history-button:hover {
+    background: var(--yellow);
 }
+
+#history-dates {
+    display: flex;
+    flex-wrap: wrap;         /* if too many dates, go to the next line */
+    gap: 8px;
+    margin: 16px 0;
+}
+
+/* each date is a pastel pill */
+#history-dates button {
+    padding: 6px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 20px;
+    font-family: "Nunito", sans-serif;
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+#history-dates button:hover {
+    transform: translateY(-2px);
+}
+
+#history-dates button:nth-child(4n+1) { background: var(--cream); }
+#history-dates button:nth-child(4n+2) { background: var(--mint); }
+#history-dates button:nth-child(4n+3) { background: var(--lavender); }
+#history-dates button:nth-child(4n+4) { background: var(--peach); }
