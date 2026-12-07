@@ -1,5 +1,6 @@
-function renderTasks(tasks, list, urlStart, reload) {
-    list.innerHTML = "";
+function renderTasks(tasks, toDoList, doneList, urlStart, reload) {
+    toDoList.innerHTML = "";
+    doneList.innerHTML = "";
     tasks.forEach((task, index) => {
         const taskItem = document.createElement("li");
         const taskNumber = index + 1;
@@ -12,7 +13,13 @@ function renderTasks(tasks, list, urlStart, reload) {
                 .catch(error => console.log(error));
         }
         );
-        list.appendChild(taskItem);
+        if(task.done == true){
+            doneList.appendChild(taskItem);
+            taskItem.classList.add("done");
+        }
+        else{
+            toDoList.appendChild(taskItem);
+        }
         const deleteItem = document.createElement("button");
 
         deleteItem.addEventListener("click", () => {
@@ -34,8 +41,9 @@ function loadTasks() {
     fetch("/tasks")
         .then(response => response.json())
         .then(todayTasks => {
-            const taskList = document.getElementById("task-list");
-            renderTasks(todayTasks, taskList, "/tasks", loadTasks)
+            const todoList = document.getElementById("todo-list");
+            const doneList = document.getElementById("done-list"); 
+            renderTasks(todayTasks, todoList, doneList, "/tasks", loadTasks)
             loadDates();
         }
         )
@@ -89,7 +97,7 @@ function loadHistoryTasks(date) {
     fetch(`/history/${date}`)
         .then(response => response.json())
         .then(historyTasks => {
-            renderTasks(historyTasks, historyTaskList, `/history/${date}/tasks`, () => loadHistoryTasks(date))
+            renderTasks(historyTasks, historyTaskList, historyTaskList, `/history/${date}/tasks`, () => loadHistoryTasks(date))
         })
         .catch(error => console.log(error));
 }

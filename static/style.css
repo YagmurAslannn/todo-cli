@@ -124,7 +124,7 @@ h2 {
 .task-list li:nth-child(4n+3) { background: var(--lavender); }
 .task-list li:nth-child(4n+4) { background: var(--peach); }
 
-/* done tasks: gray and crossed out (needs the "done" class from JS) */
+/* done tasks: gray and crossed out */
 .task-list li.done {
     text-decoration: line-through;
     color: var(--faded);
