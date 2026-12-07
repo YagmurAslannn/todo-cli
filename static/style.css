@@ -57,3 +57,21 @@ h1 {
     align-items: center;
     gap: 12px;
 }
+#task-list li button {
+    margin-left: auto;
+    background: var(--pink);
+    border: none;
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-family: "Nunito", sans-serif;
+    cursor: pointer;
+}
+#task-list li input {
+    accent-color: var(--accent);
+    width: 18px;
+    height: 18px;
+}
+li.done {
+    text-decoration: line-through;
+    color: var(--faded);
+}
