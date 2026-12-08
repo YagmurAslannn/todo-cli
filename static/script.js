@@ -20,6 +20,10 @@ function renderTasks(tasks, toDoList, doneList, urlStart, reload) {
         else{
             toDoList.appendChild(taskItem);
         }
+
+        const span = document.createElement("span");
+        taskItem.appendChild(span);
+
         const deleteItem = document.createElement("button");
 
         deleteItem.addEventListener("click", () => {
@@ -30,7 +34,8 @@ function renderTasks(tasks, toDoList, doneList, urlStart, reload) {
         );
 
         deleteItem.textContent = "Delete";
-        taskItem.textContent = task.text;
+
+        span.textContent = task.text;
         taskItem.appendChild(deleteItem);
         taskItem.prepend(checkbox);
     });
