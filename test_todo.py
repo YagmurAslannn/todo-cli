@@ -1,4 +1,5 @@
-from todo import get_today_tasks, toggle_done
+from todo import get_today_tasks, toggle_done, validate_list_number
+import pytest
 
 
 def test_today_tasks():
@@ -30,3 +31,14 @@ def test_toggle_done():
     result = toggle_done(tasks, task_number)  # mark task 1 as done
     assert result == [{"text": "Buy milk", "done": True}]  # returned list is updated
     assert tasks[0]["done"] == True  # the original list changed too
+
+def test_task_number_zero():
+    with pytest.raises(IndexError):
+        validate_list_number(0)
+
+
+def test_task_number_negative():
+    with pytest.raises(IndexError):
+        validate_list_number(-5)
+
+
