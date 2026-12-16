@@ -28,6 +28,7 @@ Status values: **Pass**, **Fail**, **Not run**, **Blocked**
 
 | ID | What is tested | Steps | Expected result | Status |
 |----|----------------|-------|-----------------|--------|
-| TC-012 | Delete with task number 0 | `curl -X DELETE http://127.0.0.1:8000/tasks/0` | 400 error, no task is deleted | Not run |
-| TC-013 | History for a date that doesn't exist | `curl http://127.0.0.1:8000/history/1999-01-01` | 404 error | Not run |
-| TC-014 | Spaces-only task through the API | `curl -X POST` to `/tasks` with `{"text": "   "}` | Task is rejected | Not run |
+| TC-012 | Delete with task number 0 when there is no task | `curl -X DELETE http://127.0.0.1:8000/tasks/0` | 400 error, no task is deleted | Pass |
+| TC-013 | History for a date that doesn't exist | `curl http://127.0.0.1:8000/history/1999-01-01` | 404 error | Pass |
+| TC-014 | Spaces-only task through the API | `curl -X POST` to `/tasks` with `{"text": "   "}` | Task is rejected | Fail -> BUG-004 |
+| TC-016 | Delete with task number 0 when there is task | `curl -X DELETE http://127.0.0.1:8000/tasks/0` | 400 error, no task is deleted | Pass |

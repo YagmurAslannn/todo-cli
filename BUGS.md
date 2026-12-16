@@ -38,3 +38,15 @@ Status: **Open**, **Fixed**, **Closed**
 - **Actual:** An empty-looking task appears in the list
 - **Fix:** The input is trimmed with `trim()` and empty text is ignored
 - **Note:** The fix is only in the frontend. See TC-014 to check the API.
+
+---
+
+## BUG-004: API accepts tasks with only spaces (POST /tasks)
+
+- **Severity:** Medium
+- **Status:** Open (Server Side)
+- **Steps to reproduce:** Type only spaces in the API: curl -i -X POST http://127.0.0.1:8000/tasks -H "Content-Type: application/json" -d '{"text": "   "}'
+- **Expected:** 400 error, nothing is added
+- **Actual:** 200 OK "new task added", and the list now contains {"done": false, "text": "   "}
+- **Root cause:** What is missing in POST /tasks in server.py?
+- **Note:** See TC-014, API side failed and added the empty task.
