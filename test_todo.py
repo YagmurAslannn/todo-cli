@@ -42,3 +42,6 @@ def test_task_number_negative():
         validate_list_number(-5)
 
 
+def test_large_number_toggle():
+    with pytest.raises(IndexError):
+        toggle_done([{"text": "Buy milk", "done": False}] , 2)

@@ -11,7 +11,7 @@ Status values: **Pass**, **Fail**, **Not run**, **Blocked**
 | TC-003 | Toggle a task to done | Call `toggle_done` on a task with `done: False` | Task's `done` becomes `True` | Pass |
 | TC-004 | Task number 0 is rejected | Call `validate_list_number` with 0 | Raises `IndexError` | Pass |
 | TC-005 | Negative task number is rejected | Call `validate_list_number` with -5 | Raises `IndexError` | Pass |
-| TC-015 | Too large task number is rejected | Call `toggle_done` with a list of 1 task and task number 99 | Raises `IndexError` | Not run |
+| TC-015 | Too large task number is rejected | Call `toggle_done` with a list of 1 task and task number 99 | Raises `IndexError` | Pass |
 
 ## Manual (web interface)
 
