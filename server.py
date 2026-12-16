@@ -26,7 +26,11 @@ def today_tasks():
         history = load_history()
 
         tasks = get_today_tasks(today, history)
-        add_task(tasks, new_task['text'])
+        text = new_task['text'].strip()
+        if text == "":
+            return jsonify({"error": "Invalid text"}), 400
+        
+        add_task(tasks, text)
 
         save_history(history)
 

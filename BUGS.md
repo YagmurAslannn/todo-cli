@@ -44,9 +44,9 @@ Status: **Open**, **Fixed**, **Closed**
 ## BUG-004: API accepts tasks with only spaces (POST /tasks)
 
 - **Severity:** Medium
-- **Status:** Open (Server Side)
+- **Status:** Fixed (Server Side)
 - **Steps to reproduce:** Type only spaces in the API: curl -i -X POST http://127.0.0.1:8000/tasks -H "Content-Type: application/json" -d '{"text": "   "}'
 - **Expected:** 400 error, nothing is added
-- **Actual:** 200 OK "new task added", and the list now contains {"done": false, "text": "   "}
-- **Root cause:** What is missing in POST /tasks in server.py?
-- **Note:** See TC-014, API side failed and added the empty task.
+- **Actual:** 200 OK "new task added", and the list contains {"done": false, "text": "   "}
+- **Root cause:** POST /tasks saved the text without checking it. Only the frontend checked for empty text.
+- **Fix:** POST /tasks now strips the text and returns 400 "Invalid text" if it is empty. Retested with TC-014: Pass.
