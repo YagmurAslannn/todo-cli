@@ -54,7 +54,9 @@ Status: **Open**, **Fixed**, **Closed**
 ## BUG-005: API crashes with 500 when "text" is missing (POST /tasks)
 
 - **Severity:** Medium
-- **Status:** Open
+- **Status:** Fixed
 - **Steps to reproduce:** curl -i -X POST http://127.0.0.1:8000/tasks -H "Content-Type: application/json" -d '{}'
 - **Expected:** 400 error, nothing is added
 - **Actual:** 500 Internal Server Error
+- **Root cause:** POST /tasks read the text with new_task['text'], which raises a KeyError when the key is missing. The error was not handled, so Flask returned 500.
+- **Fix:** POST /tasks now get the text or "" and returns 400 "Invalid text" if it is empty. Retested with TC-017: Pass.
