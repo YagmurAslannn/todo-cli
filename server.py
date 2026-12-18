@@ -26,9 +26,13 @@ def today_tasks():
         history = load_history()
 
         tasks = get_today_tasks(today, history)
-        text = new_task.get("text", "").strip()
+        type_text = new_task.get("text", "")
+        if not isinstance(type_text, str):
+            return jsonify({"error": "Invalid text"}), 400
+        text = type_text.strip()
         if text == "":
             return jsonify({"error": "Invalid text"}), 400
+        
         
         add_task(tasks, text)
 

@@ -32,4 +32,8 @@ Status values: **Pass**, **Fail**, **Not run**, **Blocked**
 | TC-013 | History for a date that doesn't exist | `curl http://127.0.0.1:8000/history/1999-01-01` | 404 error | Pass |
 | TC-014 | Spaces-only task through the API | `curl -X POST` to `/tasks` with `{"text": "   "}` | Task is rejected | Pass (retested after BUG-004 fix)|
 | TC-016 | Delete with task number 0 when there is task | `curl -X DELETE http://127.0.0.1:8000/tasks/0` | 400 error, no task is deleted | Pass |
-| TC-017 | Add empty dictionary without "text"| `curl -i -X POST http://127.0.0.1:8000/tasks -H "Content-Type: application/json" -d '{}'` | 400 error, nothing is added | Pass (retested after BUG-005 fix) |
+| TC-017 | Add empty dictionary without "text" | `curl -i -X POST http://127.0.0.1:8000/tasks -H "Content-Type: application/json" -d '{}'` | 400 error, nothing is added | Pass (retested after BUG-005 fix) |
+| TC-018 | Add text that is a number, not a string | `curl -i -X POST http://127.0.0.1:8000/tasks -H "Content-Type: application/json" -d '{"text": 123}'` | 400 error, nothing added | Pass (retested after BUG-006 fix)|
+| TC-019 | A history task that doesn't exist | `curl -i -X PATCH http://127.0.0.1:8000/history/1999-01-01/tasks/1/done` | 404 error, invalid date | Pass |
+| TC-020 | No JSON at all | `curl -i -X POST http://127.0.0.1:8000/tasks -d 'hello'` | 415 Unsupported Media Type | Pass |
+| TC-021 | A history task that doesn't exist | `curl -i -X PATCH http://127.0.0.1:8000/history/2026-12-08/tasks/99/done` | 400 error, invalid task number | Pass |

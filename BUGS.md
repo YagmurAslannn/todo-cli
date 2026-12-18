@@ -60,3 +60,14 @@ Status: **Open**, **Fixed**, **Closed**
 - **Actual:** 500 Internal Server Error
 - **Root cause:** POST /tasks read the text with new_task['text'], which raises a KeyError when the key is missing. The error was not handled, so Flask returned 500.
 - **Fix:** POST /tasks now get the text or "" and returns 400 "Invalid text" if it is empty. Retested with TC-017: Pass.
+
+
+## BUG-006: API crashes with 500 when adding text that is a number, not a string (POST /tasks)
+
+- **Severity:** Medium
+- **Status:** Fixed
+- **Steps to reproduce:** curl -i -X POST http://127.0.0.1:8000/tasks -H "Content-Type: application/json" -d '{"text": 123}'
+- **Expected:** 400 error, nothing is added
+- **Actual:** 500 Internal Server Error
+- **Root cause:** POST /tasks called .strip() on the value without checking its type. Numbers have no .strip() method, so Python raised an AttributeError. The error was not handled, so Flask returned 500.
+- **Fix:** POST /tasks now checks that the text is a string with isinstance and returns 400 "Invalid text" otherwise. Retested with TC-018: Pass.
